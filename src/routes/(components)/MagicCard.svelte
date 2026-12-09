@@ -17,10 +17,10 @@
 </script>
 
 {#if visible}
-    <div class="relative mt-8 flex items-start justify-center">
+    <div class="relative mt-8 flex w-full items-start justify-center">
         <div
             class="card-shell relative overflow-hidden rounded-2xl opacity-0
-            w-87.5 h-62.5 translate-y-4.5 aspect-[1.22]"
+            w-87.5 max-w-full aspect-[1.4] translate-y-4.5"
             class:scale-100={visible}
             class:opacity-100={visible}
             class:translate-y-0={visible}

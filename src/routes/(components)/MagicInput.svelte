@@ -34,7 +34,7 @@
     bind:value
     type="text"
     name="search"
-    class={`h-14 w-full rounded-2xl border pl-5 pr-16 text-sm outline-none focus-visible:ring-2 focus-visible:ring-violet-400 motion-safe:transition
+    class={`h-14 w-full rounded-2xl border pl-5 pr-16 text-base sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-violet-400 motion-safe:transition
        border-white/70 bg-white/80 text-zinc-800 shadow-[0_12px_40px_rgba(150,120,170,0.18)] placeholder:text-zinc-500
        dark:border-violet-300/35 dark:bg-violet-950/25 dark:text-white dark:shadow-[0_0_28px_rgba(139,92,246,0.32)] dark:placeholder:text-white/70
     ${ disabled ? "cursor-not-allowed opacity-80" : "" }`}

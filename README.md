@@ -84,7 +84,6 @@ Last but not least, the site contains no cookies, tracking technologies, or adve
 - Install [Node.js LTS](https://nodejs.org/) (>22 or higher) ;
 - Install project dependencies using `npm install` ;
 - Build static website files using `npm run build` ;
-- Remove development dependencies using `npm prune --omit=dev` ;
 - Use a web server to serve the static files generated in the previous step.
 
 ![image](static/assets/images/opengraph.png)
