@@ -85,7 +85,7 @@
 </script>
 
 <div
-    class="min-h-screen flex flex-col px-6 py-6
+    class="min-h-dvh flex flex-col px-6 py-6
        bg-[linear-gradient(110deg,#F7F5FF_0%,#F9E4F6_50%,#F6F6FC_100%)] text-zinc-900
        dark:bg-[linear-gradient(110deg,#03061B_0%,#3A0363_70%,#260D41_100%)] dark:text-white"
 >
