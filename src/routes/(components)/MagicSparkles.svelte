@@ -1,4 +1,12 @@
 <script lang="ts">
+    /**
+     * Ring of sparkles shown around the question field while an answer is
+     * drawn. Each sparkle sets its colour as the text colour and fills itself
+     * with `currentColor`, so its glow, a `currentColor` shadow, takes the same
+     * hue instead of the page text colour.
+     *
+     * @author Claude
+     */
     let { active = false } = $props();
 
     const particles = Array.from( { length: 16 }, ( _, i ) => ( {
@@ -14,7 +22,7 @@
     <div class="pointer-events-none absolute inset-0 overflow-visible">
         {#each particles as particle ( particle.id )}
             <span
-                class="sparkle absolute rounded-full motion-safe:animate-sparkle bg-fuchsia-400/80 dark:bg-violet-300/90"
+                class="sparkle absolute rounded-full bg-current text-fuchsia-400/80 dark:text-violet-300/90"
                 style={`left:${ particle.left }%;
                    top:${ particle.top }%;
                    width:${ particle.size }px;
@@ -25,7 +33,7 @@
     </div>
 {/if}
 
-<style>
+<style lang="postcss">
     @reference "../../app.css";
 
     .sparkle {

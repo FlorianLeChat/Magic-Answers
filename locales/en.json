@@ -1,13 +1,18 @@
 {
     "$schema": "https://inlang.com/schema/inlang-message-format",
 
-    "header_github_link_aria_label": "Link to the GitHub repository",
-    "header_logo_light_alt": "Magic Answers logo in light theme",
-    "header_logo_dark_alt": "Magic Answers logo in dark theme",
+    "header_github_link_aria_label": "Source code on GitHub (opens in a new tab)",
     "hero_subtitle": "Ask anything about your future! Magic Answers will reply.",
+    "form_question_input_label": "Your question for the crystal ball",
     "form_question_input_placeholder": "Ask a question",
     "form_submit_button_aria_label": "Cast the magic",
-    "theme_toggle_aria_label": "Toggle the color theme",
+    "status_generating": "The crystal ball is thinking…",
+    "theme_toggle_aria_label": "Dark theme",
+    "footer_made_with": "Made with",
+    "footer_love": "love",
+    "footer_by": "By",
+    "footer_and": "and",
+    "link_new_tab": "(opens in a new tab)",
 
     "magic_answer_01": "It's hard to say",
     "magic_answer_02": "Fate hasn't been decided yet",

@@ -1,7 +1,8 @@
 <script lang="ts">
     import "../app.css";
-    import { asset } from "$app/paths";
     import { onMount } from "svelte";
+    import { asset } from "$app/paths";
+    import { getLocale, getTextDirection } from "#lib/locales/runtime.js";
     import {
         PUBLIC_VERSION,
         PUBLIC_ANALYTICS_ENABLED,
@@ -36,9 +37,28 @@
         return !( respectOptOut && optedOut );
     };
 
+    /**
+     * Sets the language and the direction of the document to the locale the
+     * browser picked.
+     *
+     * The static build is prerendered in the base locale, then the browser
+     * picks the visitor's language: the document must say which one it shows.
+     *
+     * @author Claude
+     */
+    const syncDocumentLocale = () =>
+    {
+        const locale = getLocale();
+
+        document.documentElement.lang = locale;
+        document.documentElement.dir = getTextDirection( locale );
+    };
+
     onMount( () =>
     {
         canTrack = isTrackingAllowed();
+
+        syncDocumentLocale();
     } );
 </script>
 
@@ -47,7 +67,7 @@
         rel="icon"
         href={asset( "assets/favicons/light.png" )}
         type="image/png"
-        sizes="1024x1024"
+        sizes="256x256"
         media="(prefers-color-scheme: light)"
     />
 
@@ -55,11 +75,13 @@
         rel="icon"
         href={asset( "assets/favicons/dark.png" )}
         type="image/png"
-        sizes="1024x1024"
+        sizes="256x256"
         media="(prefers-color-scheme: dark)"
     />
 
     <link rel="manifest" href={asset( "manifest.webmanifest" )} crossorigin="use-credentials" />
+    <link rel="preload" href={asset( "assets/fonts/Luciole-Regular.woff2" )} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={asset( "assets/fonts/Luciole-Bold.woff2" )} as="font" type="font/woff2" crossorigin="anonymous" />
 
     {#if PUBLIC_ANALYTICS_ENABLED && canTrack}
         <script
