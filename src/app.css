@@ -1,12 +1,44 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Palette from the Figma mockups. Keep the chip colors in step with the
+ * theme-color values in `src/app.html` and `src/lib/theme.svelte.ts`.
+ */
+@theme {
+    --color-mist: #f6f6fc;
+    --color-night: #260d41;
+    --color-pearl: #fbfbfd;
+    --color-line: #e5e7eb;
+    --color-ink: #333333;
+    --color-ink-soft: #666666;
+    --color-chip: #e9e7f2;
+    --color-chip-dark: #4d3076;
+    --color-chip-dark-hover: #5a3a87;
+    --color-field-line: #937aa9;
+    --color-sun: #f59e0b;
+    --color-sun-ink: #7c2d12;
+    --color-moon: #e5e7eb;
+    --color-moon-ink: #4b5563;
+
+    --shadow-field: 0 12px 40px rgb(150 120 170 / 0.18);
+    --shadow-field-glow: 0 0 28px rgb(139 92 246 / 0.32);
+}
+
+@utility bg-page {
+    background-image: linear-gradient(110deg, #f7f5ff 0%, #f9e4f6 50%, var(--color-mist) 100%);
+
+    @variant dark {
+        background-image: linear-gradient(110deg, #03061b 0%, #3a0363 70%, var(--color-night) 100%);
+    }
+}
+
 html {
-    background-color: #f6f6fc;
+    background-color: var(--color-mist);
 }
 
 html.dark {
-    background-color: #260d41;
+    background-color: var(--color-night);
 }
 
 body {
@@ -19,12 +51,38 @@ body {
     [role="button"]:not(:disabled) {
         @apply cursor-pointer;
     }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-violet-500 dark:outline-violet-300;
+    }
+
+    ::selection {
+        @apply bg-fuchsia-200 text-zinc-900 dark:bg-violet-500/60 dark:text-white;
+    }
+
+    input {
+        @apply caret-fuchsia-500 dark:caret-violet-300;
+    }
 }
 
 @font-face {
-    src: url(/assets/fonts/Luciole-Regular.ttf) format("truetype");
+    src: url(/assets/fonts/Luciole-Regular.woff2) format("woff2");
     font-style: normal;
     font-family: "Luciole";
-    font-weight: 100 900;
+    font-weight: 400;
     font-display: swap;
+    ascent-override: 128%;
+    descent-override: 36.2%;
+    line-gap-override: 0;
+}
+
+@font-face {
+    src: url(/assets/fonts/Luciole-Bold.woff2) format("woff2");
+    font-style: normal;
+    font-family: "Luciole";
+    font-weight: 700;
+    font-display: swap;
+    ascent-override: 128%;
+    descent-override: 36.2%;
+    line-gap-override: 0;
 }

@@ -1,6 +1,19 @@
 <script lang="ts">
+    import type { Attachment } from "svelte/attachments";
     import type { RevealVariant } from "#lib/data/magic-answers.ts";
 
+    /**
+     * Card revealing the answer with one of the reveal variants, or with a
+     * blurred heart behind it when the question talks about love. In the dark
+     * theme the heart is deep enough for the white answer text to keep a 4.5:1
+     * contrast.
+     *
+     * The card's room is reserved as soon as a question is asked, while the
+     * answer is still hidden, so the page moves on the visitor's own action
+     * rather than under their eyes when the answer appears.
+     *
+     * @author Claude
+     */
     let {
         answer,
         variant,
@@ -14,16 +27,30 @@
     } = $props();
 
     const tiles = Array.from( { length: 24 }, ( _, i ) => i );
+
+    /**
+     * Brings the card's room into view once the answer shows, for screens too
+     * short to hold the field and the card together. Scrolls the reserved box
+     * rather than the animated card, whose transform would skew the measure.
+     *
+     * @param element - The box reserving the card's room.
+     * @author Claude
+     */
+    const revealIntoView: Attachment<HTMLElement> = ( element ) =>
+    {
+        if ( !visible ) return;
+
+        const prefersReducedMotion = matchMedia( "(prefers-reduced-motion: reduce)" ).matches;
+        const behavior = prefersReducedMotion ? "instant" : "smooth";
+
+        element.scrollIntoView( { block: "nearest", behavior } );
+    };
 </script>
 
-{#if visible}
-    <div class="relative mt-8 flex w-full items-start justify-center">
+<div class="mt-8 grid w-87.5 max-w-full aspect-[1.4]" {@attach revealIntoView}>
+    {#if visible}
         <div
-            class="card-shell relative overflow-hidden rounded-2xl opacity-0
-            w-87.5 max-w-full aspect-[1.4] translate-y-4.5"
-            class:scale-100={visible}
-            class:opacity-100={visible}
-            class:translate-y-0={visible}
+            class="card-shell relative overflow-clip rounded-2xl"
             class:fade={variant === "fade"}
             class:flip={variant === "flip"}
             class:mosaic={variant === "mosaic"}
@@ -43,16 +70,16 @@
             {/if}
 
             <div
-                class="relative z-2 grid h-full w-full place-items-center p-8 text-center text-lg font-medium backdrop-blur-sm"
+                class="relative z-2 grid min-h-full w-full place-items-center p-8 text-center text-lg text-balance backdrop-blur-sm"
                 class:spoiler-text={variant === "flip" && !easterEgg}
             >
                 <p class="relative z-2">{answer}</p>
             </div>
         </div>
-    </div>
-{/if}
+    {/if}
+</div>
 
-<style>
+<style lang="postcss">
     @reference "../../app.css";
 
     .card-shell {
@@ -101,9 +128,13 @@
 
     @media (prefers-reduced-motion: reduce) {
         .card-shell,
-        .spoiler-text p,
-        .mosaic-overlay span {
+        .spoiler-text p {
             @apply opacity-100! blur-none! backdrop-blur-none! animate-none! transform-none!;
+        }
+
+        /* Without the dissolve animation the tiles would veil the answer for good. */
+        .mosaic-overlay {
+            @apply hidden;
         }
     }
 
@@ -129,7 +160,7 @@
     }
 
     :global(html.dark) .heart-blur::before {
-        background: radial-gradient(circle, rgba(192, 132, 252, 0.96), rgba(168, 85, 247, 0.62) 45%, transparent 72%);
+        background: radial-gradient(circle, rgba(126, 34, 206, 0.96), rgba(107, 33, 168, 0.62) 45%, transparent 72%);
     }
 
     @keyframes fade-reveal {
